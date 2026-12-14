@@ -17,3 +17,5 @@ Công cụ AI:
 - Câu hỏi: "Viết các hàm tính tổng ngày, tiến độ và chi phí theo kiểu đệ quy trên danh sách công việc con như thế nào?"
     + Phần đã dùng: ý tưởng duyệt đệ quy theo chỉ số "k" đến khi "k == dsCongViec.size()".
     + Phần đã sửa: viết lại công thức tính theo đúng yêu cầu đề bài và đối chiếu lại kiểu trả về, tên biến cho khớp với "nhomcongviec.h".
+- Câu hỏi: "Tại sao lớp CongViec có virtual ~CongViec() = default;?"
+    + Phần đã dùng: giữ hàm hủy ảo mặc định để khi hủy đối tượng con (`CongViecDon`, `CongViecLapTrinh`, `CongViecKiemThu`, `NhomCongViec`) thông qua con trỏ `CongViec*` hoặc `unique_ptr<CongViec>` sẽ gọi đúng hàm hủy của lớp dẫn xuất.
