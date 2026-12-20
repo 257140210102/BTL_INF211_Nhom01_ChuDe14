@@ -20,6 +20,21 @@ Công cụ AI:
 - Câu hỏi: "Tại sao lớp CongViec có virtual ~CongViec() = default;?"
     + Phần đã dùng: giữ hàm hủy ảo mặc định để khi hủy đối tượng con
     + (`CongViecDon`, `CongViecLapTrinh`, `CongViecKiemThu`, `NhomCongViec`) thông qua con trỏ `CongViec*` hoặc `unique_ptr<CongViec>` sẽ gọi đúng hàm hủy của lớp dẫn xuất.
+- Câu hỏi: "Làm sao thiết kế hàm đọc và ghi file dữ liệu cho hệ thống quản lý dự án có cấu trúc cây công việc cha - con bằng C++?"
+    + Phần đã dùng: ý tưởng lưu trữ theo định dạng văn bản phân tách bằng dấu gạch đứng ("|") và dùng mã định danh (ID) để liên kết công việc con với nhóm công việc cha khi đọc lại file.
+    + Phần đã sửa: viết lại các hàm đọc/ghi theo đúng danh sách thuộc tính của các lớp `DuAn`, `NhanSu`, `CongViecDon`, `CongViecLapTrinh`, `CongViecKiemThu`, `NhomCongViec` và bổ sung bước kiểm tra mở file an toàn.
+  - Câu hỏi: "Cách viết các hàm chuẩn hóa nhập liệu chuỗi, số nguyên và số thực trong C++ để tránh trôi lệnh hoặc lặp vô tận khi nhập sai?"
+    + Phần đã dùng: giải thuật đọc toàn bộ dòng nhập bằng 'getline(cin, s)', xóa khoảng trắng thừa hai đầu và kiểm tra từng ký tự trước khi chuyển đổi kiểu dữ liệu.
+    + Phần đã sửa: tách thành các hàm dùng chung ('nhapChuoi', 'nhapSoNguyen', 'nhapSoThuc', 'nhapLuaChonMenu'), bổ sung điều kiện kiểm tra khoảng giá trị min - max và đóng gói vào module 'kiemtradulieu' cho cả nhóm cùng gọi.
+  - Câu hỏi: "Làm thế nào để căn lề bảng và vẽ cấu trúc cây phân cấp công việc đẹp mắt trên màn hình console C++?"
+    + Phần đã dùng: cách sử dụng thư viện '<iomanip>' ('setw', 'left', 'right') để căn chỉnh độ rộng cột và dùng đệ quy kèm biến mức thụt lề ('muc') để in cây công việc.
+    + Phần đã sửa: điều chỉnh lại độ rộng từng cột cho vừa khung màn hình console thực tế, thêm ký tự phân nhánh trực quan và xử lý cắt gọn tên công việc nếu quá dài.
+  - Câu hỏi: "Tại sao khi chạy thử riêng file 'kiemtradulieu.cpp' trên Dev-C++ lại báo lỗi 'undefined reference to WinMain'?"
+    + Phần đã dùng: hiểu được nguyên lý trình biên dịch C++ yêu cầu phải có hàm 'main()' làm điểm bắt đầu chương trình.
+    + Phần đã sửa: tạo riêng một project kiểm thử độc lập có hàm 'main()' để chạy thử module, rà soát lại phần khai báo trong 'kiemtradulieu.h' cho khớp với định nghĩa trong 'kiemtradulieu.cpp' trước khi ghép vào nhánh chính.
+  - Câu hỏi: "Cần kiểm thử những tình huống biên nào cho chức năng đọc/ghi file và nhập liệu của đồ án?"
+    + Phần đã dùng: danh sách các nhóm tình huống lỗi cơ bản như file không tồn tại, file trống, nhập chuỗi rỗng hoặc nhập chữ vào ô số.
+    + Phần đã sửa: tự thiết kế chi tiết 20 ca kiểm thử bám sát nghiệp vụ đề tài, tự tạo dữ liệu mẫu (seed data) cho 2 dự án hoàn chỉnh và chạy kiểm tra thực tế toàn bộ chương trình.
 3. ChatGPT:
 - Câu hỏi: "Nên xây dựng cấu trúc kế thừa giữa các lớp NhanSu, LapTrinhVien và LapTrinhVienTruong như thế nào?"
 + Phần đã sử dụng: Tham khảo mô hình kế thừa và cách sử dụng hàm ảo tinhChiPhi().
