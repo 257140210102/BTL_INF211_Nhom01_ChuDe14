@@ -17,3 +17,12 @@ Công cụ AI:
 - Câu hỏi: "Viết các hàm tính tổng ngày, tiến độ và chi phí theo kiểu đệ quy trên danh sách công việc con như thế nào?"
     + Phần đã dùng: ý tưởng duyệt đệ quy theo chỉ số "k" đến khi "k == dsCongViec.size()".
     + Phần đã sửa: viết lại công thức tính theo đúng yêu cầu đề bài và đối chiếu lại kiểu trả về, tên biến cho khớp với "nhomcongviec.h".
+- Câu hỏi: "Tại sao lớp CongViec có virtual ~CongViec() = default;?"
+    + Phần đã dùng: giữ hàm hủy ảo mặc định để khi hủy đối tượng con
+    + (`CongViecDon`, `CongViecLapTrinh`, `CongViecKiemThu`, `NhomCongViec`) thông qua con trỏ `CongViec*` hoặc `unique_ptr<CongViec>` sẽ gọi đúng hàm hủy của lớp dẫn xuất.
+3. ChatGPT:
+- Câu hỏi: "Nên xây dựng cấu trúc kế thừa giữa các lớp NhanSu, LapTrinhVien và LapTrinhVienTruong như thế nào?"
++ Phần đã sử dụng: Tham khảo mô hình kế thừa và cách sử dụng hàm ảo tinhChiPhi().
++ Phần đã chỉnh sửa: Điều chỉnh hàm tạo, thuộc tính và cách tính chi phí phù hợp với chương trình của nhóm.
+- Câu hỏi: "Cách tính chi phí cho lập trình viên trưởng khi có phụ cấp?"
++ Phần đã sử dụng: Kế thừa cách tính chi phí của LapTrinhVien và cộng thêm phụ cấp 10% ở lớp LapTrinhVienTruong.
