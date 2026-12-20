@@ -35,7 +35,9 @@
         $files = Get-ChildItem -Recurse -Filter *.cpp |
         Where-Object { $_.Name -ne 'main.cpp' } |
         ForEach-Object { $_.FullName }
+
         g++ .\main.cpp $files -o main.exe
+
         if ($LASTEXITCODE -eq 0) {
             .\main.exe
         }
