@@ -6,7 +6,7 @@ void BaoCao::inDong(DuAn& da, CongViec* cv, int cap) {
          << "| " << left  << setw(38) << ten
          << "| " << right << setw(6)  << cv->soNgay()
          << " | " << right << setw(10) << fixed << setprecision(2) << cv->tienDo()
-         << " | " << right << setw(14) << fixed << setprecision(2) << cv->chiPhi() << " |\n";
+         << " | " << right << setw(14) << fixed << setprecision(2) << cv->chiPhi() << " |\n"; 
 
     if (cv->laNhom())
         for (CongViec* con : da.layCon(cv))
